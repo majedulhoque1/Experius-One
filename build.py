@@ -33,7 +33,7 @@ LAUNCHED = True
 NOINDEX_ALWAYS = {"404", "thank-you"}
 # Search engine ownership tags (the content="" value only). Leave blank when verified by DNS instead.
 GOOGLE_SITE_VERIFICATION = ""
-BING_SITE_VERIFICATION = ""
+BING_SITE_VERIFICATION = "C47BCE90AB71A4FC9574112944F0AD1B"
 # IndexNow (Bing, Yandex, Seznam, Naver): public by design. Served at /<key>.txt; used by scripts/indexnow.py.
 INDEXNOW_KEY = "b21f0beec88f5a9b0da0c3bafafb05a7"
 # Profiles that are the same organisation. Keep identical facts on each (docs/brand-facts.md).
