@@ -55,11 +55,6 @@
       "permanent": true
     },
     {
-      "source": "/demo-solar-pipeline.html",
-      "destination": "/work/solar-pipeline-demonstration",
-      "permanent": true
-    },
-    {
       "source": "/expertise-personal-brands.html",
       "destination": "/who-we-help/expertise-personal-brands",
       "permanent": true
@@ -87,11 +82,6 @@
     {
       "source": "/privacy.html",
       "destination": "/privacy",
-      "permanent": true
-    },
-    {
-      "source": "/solar-battery-installers.html",
-      "destination": "/who-we-help/solar-battery-installers",
       "permanent": true
     },
     {
@@ -126,6 +116,26 @@
     },
     {
       "source": "/work.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/who-we-help/solar-battery-installers",
+      "destination": "/who-we-help",
+      "permanent": true
+    },
+    {
+      "source": "/solar-battery-installers.html",
+      "destination": "/who-we-help",
+      "permanent": true
+    },
+    {
+      "source": "/work/solar-pipeline-demonstration",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/demo-solar-pipeline.html",
       "destination": "/work",
       "permanent": true
     }
@@ -168,10 +178,6 @@
       "destination": "/demo-clinic-inquiry.html"
     },
     {
-      "source": "/work/solar-pipeline-demonstration",
-      "destination": "/demo-solar-pipeline.html"
-    },
-    {
       "source": "/who-we-help/expertise-personal-brands",
       "destination": "/expertise-personal-brands.html"
     },
@@ -194,10 +200,6 @@
     {
       "source": "/privacy",
       "destination": "/privacy.html"
-    },
-    {
-      "source": "/who-we-help/solar-battery-installers",
-      "destination": "/solar-battery-installers.html"
     },
     {
       "source": "/solutions",

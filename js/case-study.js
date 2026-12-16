@@ -4,6 +4,31 @@
    A case is also linkable: work.html#case-noree opens it on load. Without this file the cards keep their summaries. */
 (function () {
   'use strict';
+  // Launchpad: show the first four projects, the rest behind "Show more". Without JS every card stays visible.
+  var pad = document.querySelector('[data-launchpad]');
+  var more = document.querySelector('[data-launchpad-more]');
+  if (pad && more) {
+    var extra = Array.prototype.slice.call(pad.children, 4);
+    var toggle = more.querySelector('button');
+    if (extra.length && toggle) {
+      var CHEVRON = ' <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      var setOpen = function (open) {
+        extra.forEach(function (card) { card.hidden = !open; });
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.innerHTML = (open ? 'Show fewer' : 'Show more projects') + CHEVRON;
+      };
+      setOpen(false);
+      more.hidden = false;
+      toggle.addEventListener('click', function () {
+        var open = toggle.getAttribute('aria-expanded') !== 'true';
+        setOpen(open);
+        if (open) { var f = extra[0].querySelector('.case-open:not([hidden]), a'); if (f) f.focus({ preventScroll: true }); }
+      });
+      // A deep link to a hidden project opens the list first.
+      if (/^#case-/.test(location.hash)) extra.forEach(function (card) { if (card.querySelector('[data-case="' + location.hash.slice(1) + '"]')) setOpen(true); });
+    }
+  }
+
   var probe = document.createElement('dialog');
   if (typeof probe.showModal !== 'function') return;
 

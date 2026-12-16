@@ -7,7 +7,7 @@ next to this file. Run:  python build.py
 Front matter keys (all optional except title):
   title        Page title, used in <title> and Open Graph
   description  Meta description
-  path         Future production URL path, e.g. /who-we-help/solar-battery-installers
+  path         Future production URL path, e.g. /who-we-help/clinics-wellness
   nav          solutions | who  (marks the dropdown toggle as current)
   crumbs       "Label=file.html | Label=file.html | Current label"
   scripts      Extra JS files in js/, comma separated
@@ -291,6 +291,15 @@ def write_llms(metas):
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+# Pages that were taken down, and where their old addresses now point. Keeps old links and search results working.
+RETIRED = {
+    "/who-we-help/solar-battery-installers": "/who-we-help",  # solar audience dropped 2026-12-16
+    "/solar-battery-installers.html": "/who-we-help",
+    "/work/solar-pipeline-demonstration": "/work",
+    "/demo-solar-pipeline.html": "/work",
+}
+
+
 def write_vercel(metas):
     # Clean URLs: each page is served at its production path, and the old .html address redirects there,
     # so the canonical tags, the sitemap and the links all point at one address per page.
@@ -301,6 +310,7 @@ def write_vercel(metas):
             continue
         rewrites.append({"source": p, "destination": f"/{slug}.html"})
         redirects.append({"source": f"/{slug}.html", "destination": p, "permanent": True})
+    redirects += [{"source": a, "destination": b, "permanent": True} for a, b in RETIRED.items()]
     config = {"buildCommand": "python build.py", "outputDirectory": "public", "cleanUrls": False, "trailingSlash": False, "redirects": redirects, "rewrites": rewrites}
     (ROOT / "vercel.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 

@@ -1,4 +1,4 @@
-/* Demo step player. Used on both demonstration pages (solar pipeline, clinic inquiry).
+/* Demo step player. Used on the demonstration page (clinic inquiry).
    The page markup is already the finished state of the demo. The player only acts it out:
    - [data-demo] is the frame; [data-demo-list] is the "How the team would use it" list (one <li> per step).
    - Any element with data-demo-step="N" belongs to step N. It is "applied" once the player has reached N.

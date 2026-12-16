@@ -1965,6 +1965,16 @@ html:has(.case[open]) { overflow: hidden; }
   .case { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0; }
 }
 @media print { .case-open, .case { display: none !important; } }
+
+/* Launchpad: the first four cards show; "Show more" reveals the rest (js/case-study.js). */
+.launchpad > [hidden] { display: none; }
+/* Centred on a hairline that runs the full width: reads as "the list continues", not a stray button. */
+.launchpad-more { display: flex; align-items: center; gap: var(--space-base); max-width: none; margin-top: var(--space-spacious); }
+.launchpad-more::before, .launchpad-more::after { content: ""; flex: 1; border-top: 1px solid var(--color-border-strong); }
+.launchpad-more .btn { display: inline-flex; align-items: center; gap: var(--space-tight); flex: none; }
+.launchpad-more .btn .icon { transition: transform var(--duration-fast) var(--ease); }
+.launchpad-more .btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+@media (max-width: 599px) { .launchpad-more::before, .launchpad-more::after { display: none; } .launchpad-more .btn { flex: 1; justify-content: center; } }
 /* Full case-study page (Angel Foundation) and its featured card on the Work page.
    Calm by design: one accent, no gridlines, figures as plain text. Only existing tokens. */
 
@@ -2044,6 +2054,18 @@ html:has(.case[open]) { overflow: hidden; }
 .work-card--featured:hover .link-arrow { color: var(--color-link-hover); }
 /* Links from a case study to the services and audience page it proves. */
 .case-related { margin-top: var(--space-base); font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+/* Featured cards: an outside link sits above the card-wide link or case button. */
+.work-card--featured .card__foot a { position: relative; z-index: 2; }
+.card__foot--pair { display: flex; flex-wrap: wrap; gap: var(--space-base) var(--space-comfortable); }
+
+/* Who We Help: related work under each audience. Reuses the .more-work list. */
+.related-work { display: grid; gap: var(--space-spacious); }
+.related-work__group h3 a { color: inherit; text-decoration: none; }
+.related-work__group h3 a:hover { color: var(--color-link); }
+.related-work .more-work { margin-top: var(--space-base); }
+/* Room under a featured card for the "+" case-study cue, so it never sits on the screenshot. */
+.work-card--featured.is-case-ready { padding-bottom: calc(2 * var(--space-base) + 2rem); }
 /* Mobile layer. Loaded last so it can override component and motion rules without !important.
    Desktop (1100px and up) is untouched; most rules apply below 600px or 768px. */
 

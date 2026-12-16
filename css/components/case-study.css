@@ -63,3 +63,13 @@ html:has(.case[open]) { overflow: hidden; }
   .case { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0; }
 }
 @media print { .case-open, .case { display: none !important; } }
+
+/* Launchpad: the first four cards show; "Show more" reveals the rest (js/case-study.js). */
+.launchpad > [hidden] { display: none; }
+/* Centred on a hairline that runs the full width: reads as "the list continues", not a stray button. */
+.launchpad-more { display: flex; align-items: center; gap: var(--space-base); max-width: none; margin-top: var(--space-spacious); }
+.launchpad-more::before, .launchpad-more::after { content: ""; flex: 1; border-top: 1px solid var(--color-border-strong); }
+.launchpad-more .btn { display: inline-flex; align-items: center; gap: var(--space-tight); flex: none; }
+.launchpad-more .btn .icon { transition: transform var(--duration-fast) var(--ease); }
+.launchpad-more .btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+@media (max-width: 599px) { .launchpad-more::before, .launchpad-more::after { display: none; } .launchpad-more .btn { flex: 1; justify-content: center; } }

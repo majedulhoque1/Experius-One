@@ -64,14 +64,13 @@
     });
   }
 
-  // Arriving from an audience page (?type=solar etc.) pre-selects the business type, so the visitor
+  // Arriving from an audience page (?type=clinic etc.) pre-selects the business type, so the visitor
   // doesn't have to repeat what the site already knows. The value is a category, never personal data.
   var TYPES = {
     expertise: 'Coach, consultant or independent expert',
     special: 'Special education or therapy centre',
     clinic: 'Clinic or wellness practice',
     education: 'Training academy or educator',
-    solar: 'Solar or battery installation',
     agency: 'Agency looking for an implementation partner'
   };
   var params = new URLSearchParams(window.location.search);
