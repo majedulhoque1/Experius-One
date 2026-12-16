@@ -1,0 +1,79 @@
+/* Full case-study page (Angel Foundation) and its featured card on the Work page.
+   Calm by design: one accent, no gridlines, figures as plain text. Only existing tokens. */
+
+.case-updated { margin-top: var(--space-base); font-size: var(--text-sm); color: var(--color-text-secondary); }
+.case-split { align-items: start; }
+
+/* At a glance: four facts, readable in ten seconds. */
+.glance { display: grid; gap: var(--space-comfortable); margin: 0; padding-top: var(--space-comfortable); border-top: 1px solid var(--color-border-strong); }
+@media (min-width: 640px) { .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .glance { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-spacious); } }
+.glance dt { font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase; color: var(--color-text-secondary); }
+.glance dd { margin: var(--space-tight) 0 0; line-height: var(--line-height-normal, 1.6); }
+.glance__figure { display: block; font-size: var(--text-2xl); font-weight: var(--font-weight-semibold); line-height: 1.1; color: var(--color-text-primary); }
+.glance__note { display: block; margin-top: var(--space-tight); font-size: var(--text-xs); color: var(--color-text-secondary); }
+
+/* Screens. A plain frame; images carry width/height so nothing shifts. */
+.shot-frame { margin: 0; min-width: 0; }
+.shot-pair > * { min-width: 0; }
+.shot-frame img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-background-alt); }
+.shot-frame figcaption { margin-top: var(--space-snug); font-size: var(--text-sm); color: var(--color-text-secondary); max-width: 60ch; }
+.shot-frame figcaption b { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+.shot-frame .sample { display: inline-block; margin-top: var(--space-hairline); font-size: var(--text-xs); font-weight: var(--font-weight-semibold); color: var(--color-accent-ink); }
+.shot-pair { display: grid; gap: var(--space-comfortable); margin-top: var(--space-spacious); }
+@media (min-width: 768px) { .shot-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-roomy); align-items: start; } }
+.stack .shot-pair { margin-top: 0; }
+.shot-frame--phone { max-width: 20rem; }
+@media (min-width: 768px) { .shot-pair:has(.shot-frame--phone) { grid-template-columns: minmax(0, 1fr) 14rem; } .shot-frame--phone { max-width: none; } }
+
+/* Dashboard screens stay legible on phones: they scroll sideways inside their frame instead of shrinking. */
+.shot-scroll { border-radius: var(--radius-md); }
+.shot-scroll:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+@media (max-width: 767.98px) {
+  .shot-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .shot-scroll img { width: 44rem; max-width: none; }
+}
+
+/* Flow: four steps, in order. A list, so it reads correctly without CSS. */
+.flow { list-style: none; counter-reset: flow; display: grid; gap: var(--space-base); margin-top: var(--space-comfortable); }
+@media (min-width: 768px) { .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-comfortable); } }
+.flow li { counter-increment: flow; padding-top: var(--space-snug); border-top: 2px solid var(--color-accent); display: grid; gap: var(--space-hairline); align-content: start; }
+.flow li::before { content: counter(flow, decimal-leading-zero); font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-eyebrow); color: var(--color-accent-ink); }
+.flow b { font-size: var(--text-lg); font-weight: var(--font-weight-semibold); }
+.flow span { color: var(--color-text-secondary); font-size: var(--text-sm); }
+
+/* Before and after: two quiet columns, a thin bar for the one figure that is a size comparison. */
+.ba { display: grid; gap: var(--space-roomy); margin-top: var(--space-comfortable); }
+@media (min-width: 768px) { .ba { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-spacious); } }
+.ba__col { padding: var(--space-comfortable); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.ba__col--after { border-color: var(--color-border-strong); background: var(--color-secondary-tint); }
+.ba p { max-width: none; }
+.ba__label { font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase; color: var(--color-text-secondary); }
+.ba__period { margin-top: var(--space-hairline); font-size: var(--text-sm); color: var(--color-text-secondary); }
+.ba__figure { margin-top: var(--space-base); font-size: var(--text-3xl); font-weight: var(--font-weight-semibold); line-height: 1.05; color: var(--color-text-primary); }
+.ba__figure--sm { margin-top: var(--space-comfortable); font-size: var(--text-2xl); }
+.ba__what { margin-top: var(--space-hairline); color: var(--color-text-secondary); }
+.ba__bar { margin-top: var(--space-snug); height: 6px; border-radius: var(--radius-full); background: var(--color-border); overflow: hidden; }
+.ba__bar span { display: block; height: 100%; border-radius: inherit; background: var(--color-secondary); }
+.ba__source { margin-top: var(--space-comfortable); max-width: 70ch; font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+/* More client work: quiet text links, so the page does not end on a dead end. */
+.more-work { list-style: none; display: grid; gap: var(--space-base); margin-top: var(--space-comfortable); }
+@media (min-width: 768px) { .more-work { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.more-work a { display: grid; gap: var(--space-hairline); padding-top: var(--space-snug); border-top: 1px solid var(--color-border-strong); font-weight: var(--font-weight-semibold); color: var(--color-text-primary); text-decoration: none; }
+.more-work a:hover { color: var(--color-link); }
+.more-work span { font-size: var(--text-sm); font-weight: var(--font-weight-regular, 400); color: var(--color-text-secondary); }
+
+/* Featured card on the Work page: full width, text beside a screen. */
+.work-card--featured { display: grid; gap: var(--space-comfortable); align-items: center; margin-bottom: var(--space-roomy); }
+.work-card--featured > * + * { margin-top: 0; }
+@media (min-width: 900px) { .work-card--featured { grid-template-columns: 6fr 5fr; gap: var(--space-spacious); } }
+.work-card--featured h3 { font-size: var(--text-2xl); }
+.work-card--featured__text { display: flex; flex-direction: column; gap: var(--space-snug); }
+.work-card--featured__text > * + * { margin-top: 0; }
+.work-card--featured__shot { margin: 0; }
+.work-card--featured__shot img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.work-card--featured .link-arrow { display: inline-flex; align-items: center; gap: var(--space-tight); font-weight: var(--font-weight-semibold); color: var(--color-link); }
+.work-card--featured:hover .link-arrow { color: var(--color-link-hover); }
+/* Links from a case study to the services and audience page it proves. */
+.case-related { margin-top: var(--space-base); font-size: var(--text-sm); color: var(--color-text-secondary); }

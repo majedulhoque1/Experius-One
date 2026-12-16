@@ -883,6 +883,8 @@ html:not(.js-ready) .nav-item:hover .nav-sub[hidden], html:not(.js-ready) .nav-i
 .cta-banner h2 { font-size: var(--text-3xl); max-width: 20ch; }
 .cta-banner p { color: var(--color-text-secondary); font-size: var(--text-lg); margin-top: var(--space-base); }
 .cta-banner .reassure { font-size: var(--text-sm); margin-top: var(--space-snug); }
+/* Proof near the button: one sourced result under the reassurance line. */
+.cta-banner .cta-banner__proof { font-size: var(--text-sm); margin-top: var(--space-comfortable); padding-top: var(--space-base); border-top: 1px solid var(--color-border); max-width: 46ch; }
 /* Business Review form (journey step 8, the most expensive place to lose someone).
    Visible labels, hints under labels, errors next to the field and in a summary.
    States: default · hover · focus · filled · error · disabled · submitting · failed · success. */
@@ -1114,23 +1116,39 @@ html:not(.js-ready) .nav-item:hover .nav-sub[hidden], html:not(.js-ready) .nav-i
 
 .hero, .cta-banner, .section--alt { position: relative; isolation: isolate; overflow: clip; }
 
-/* Self-check: each symptom is a big tickable card. Checked = orange edge + tick, never colour alone. */
-.selfcheck fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+/* Self-check: each symptom is a floating card that links to the pillar that fixes it.
+   The <li> carries the slow float; the <a> carries the hover lift, so the two transforms never fight. */
 .selfcheck__list { list-style: none; }
+.selfcheck__list > li { animation: selfcheck-float 6s var(--ease) infinite alternate; }
+.selfcheck__list > li:nth-child(2) { animation-delay: -1.5s; }
+.selfcheck__list > li:nth-child(3) { animation-delay: -3s; }
+.selfcheck__list > li:nth-child(4) { animation-delay: -4.5s; }
+.selfcheck__list > li:nth-child(5) { animation-delay: -2.25s; }
+.selfcheck__list > li:nth-child(6) { animation-delay: -5.25s; }
+.selfcheck__list > li:hover { animation-play-state: paused; }
+@keyframes selfcheck-float { from { transform: translateY(0); } to { transform: translateY(var(--selfcheck-float, -6px)); } }
 .selfcheck__item {
-  position: relative; display: grid; gap: var(--space-hairline); height: 100%; cursor: pointer;
-  padding: var(--space-comfortable) var(--space-comfortable) var(--space-comfortable) calc(var(--space-comfortable) + 2.25rem);
+  position: relative; display: flex; flex-direction: column; gap: var(--space-hairline); height: 100%;
+  padding: var(--space-comfortable); color: inherit; text-decoration: none;
   border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface);
-  transition: border-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+  box-shadow: var(--shadow-sm);
+  /* Slight overshoot on the way up, so the lift reads as motion rather than a jump. */
+  transition: border-color 300ms var(--ease), box-shadow 450ms var(--ease), transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
 }
-.selfcheck__item:hover { border-color: var(--color-border-strong); transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.selfcheck__item input { position: absolute; left: var(--space-comfortable); top: calc(var(--space-comfortable) + 0.1rem); width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--color-accent-ink); }
-.selfcheck__item:has(input:focus-visible) { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
-.selfcheck__item input:focus-visible { outline: none; }
-.selfcheck__item:has(input:checked) { border-color: var(--color-accent-ink); box-shadow: inset 3px 0 0 var(--color-accent-ink), var(--shadow-sm); }
+.selfcheck__item:hover {
+  border-color: var(--color-accent-ink); transform: translateY(-12px) scale(1.02);
+  box-shadow: inset 3px 0 0 var(--color-accent-ink), 0 22px 40px -18px rgb(0 0 0 / 0.28), var(--shadow-md);
+}
+.selfcheck__item:active { transform: translateY(-6px) scale(1.01); transition-duration: 150ms; }
+.selfcheck__item:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
 .selfcheck__num { font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-eyebrow); color: var(--color-accent-ink); }
 .selfcheck__item strong { font-size: var(--text-lg); line-height: var(--line-height-snug); }
-.selfcheck__item span:last-child { color: var(--color-text-secondary); font-size: var(--text-sm); }
+.selfcheck__desc { color: var(--color-text-secondary); font-size: var(--text-sm); }
+@media (prefers-reduced-motion: reduce) {
+  .selfcheck__list > li { animation: none; }
+  .selfcheck__item, .selfcheck__item:hover, .selfcheck__item:active { transform: none; }
+}
 .selfcheck__result {
   display: grid; gap: var(--space-base); align-items: center; margin-top: var(--space-roomy);
   padding: var(--space-comfortable); border-radius: var(--radius-lg); border: 1px dashed var(--color-border-strong);
@@ -1947,6 +1965,85 @@ html:has(.case[open]) { overflow: hidden; }
   .case { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0; }
 }
 @media print { .case-open, .case { display: none !important; } }
+/* Full case-study page (Angel Foundation) and its featured card on the Work page.
+   Calm by design: one accent, no gridlines, figures as plain text. Only existing tokens. */
+
+.case-updated { margin-top: var(--space-base); font-size: var(--text-sm); color: var(--color-text-secondary); }
+.case-split { align-items: start; }
+
+/* At a glance: four facts, readable in ten seconds. */
+.glance { display: grid; gap: var(--space-comfortable); margin: 0; padding-top: var(--space-comfortable); border-top: 1px solid var(--color-border-strong); }
+@media (min-width: 640px) { .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .glance { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-spacious); } }
+.glance dt { font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase; color: var(--color-text-secondary); }
+.glance dd { margin: var(--space-tight) 0 0; line-height: var(--line-height-normal, 1.6); }
+.glance__figure { display: block; font-size: var(--text-2xl); font-weight: var(--font-weight-semibold); line-height: 1.1; color: var(--color-text-primary); }
+.glance__note { display: block; margin-top: var(--space-tight); font-size: var(--text-xs); color: var(--color-text-secondary); }
+
+/* Screens. A plain frame; images carry width/height so nothing shifts. */
+.shot-frame { margin: 0; min-width: 0; }
+.shot-pair > * { min-width: 0; }
+.shot-frame img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-background-alt); }
+.shot-frame figcaption { margin-top: var(--space-snug); font-size: var(--text-sm); color: var(--color-text-secondary); max-width: 60ch; }
+.shot-frame figcaption b { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+.shot-frame .sample { display: inline-block; margin-top: var(--space-hairline); font-size: var(--text-xs); font-weight: var(--font-weight-semibold); color: var(--color-accent-ink); }
+.shot-pair { display: grid; gap: var(--space-comfortable); margin-top: var(--space-spacious); }
+@media (min-width: 768px) { .shot-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-roomy); align-items: start; } }
+.stack .shot-pair { margin-top: 0; }
+.shot-frame--phone { max-width: 20rem; }
+@media (min-width: 768px) { .shot-pair:has(.shot-frame--phone) { grid-template-columns: minmax(0, 1fr) 14rem; } .shot-frame--phone { max-width: none; } }
+
+/* Dashboard screens stay legible on phones: they scroll sideways inside their frame instead of shrinking. */
+.shot-scroll { border-radius: var(--radius-md); }
+.shot-scroll:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+@media (max-width: 767.98px) {
+  .shot-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .shot-scroll img { width: 44rem; max-width: none; }
+}
+
+/* Flow: four steps, in order. A list, so it reads correctly without CSS. */
+.flow { list-style: none; counter-reset: flow; display: grid; gap: var(--space-base); margin-top: var(--space-comfortable); }
+@media (min-width: 768px) { .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-comfortable); } }
+.flow li { counter-increment: flow; padding-top: var(--space-snug); border-top: 2px solid var(--color-accent); display: grid; gap: var(--space-hairline); align-content: start; }
+.flow li::before { content: counter(flow, decimal-leading-zero); font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-eyebrow); color: var(--color-accent-ink); }
+.flow b { font-size: var(--text-lg); font-weight: var(--font-weight-semibold); }
+.flow span { color: var(--color-text-secondary); font-size: var(--text-sm); }
+
+/* Before and after: two quiet columns, a thin bar for the one figure that is a size comparison. */
+.ba { display: grid; gap: var(--space-roomy); margin-top: var(--space-comfortable); }
+@media (min-width: 768px) { .ba { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-spacious); } }
+.ba__col { padding: var(--space-comfortable); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.ba__col--after { border-color: var(--color-border-strong); background: var(--color-secondary-tint); }
+.ba p { max-width: none; }
+.ba__label { font-size: var(--text-xs); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase; color: var(--color-text-secondary); }
+.ba__period { margin-top: var(--space-hairline); font-size: var(--text-sm); color: var(--color-text-secondary); }
+.ba__figure { margin-top: var(--space-base); font-size: var(--text-3xl); font-weight: var(--font-weight-semibold); line-height: 1.05; color: var(--color-text-primary); }
+.ba__figure--sm { margin-top: var(--space-comfortable); font-size: var(--text-2xl); }
+.ba__what { margin-top: var(--space-hairline); color: var(--color-text-secondary); }
+.ba__bar { margin-top: var(--space-snug); height: 6px; border-radius: var(--radius-full); background: var(--color-border); overflow: hidden; }
+.ba__bar span { display: block; height: 100%; border-radius: inherit; background: var(--color-secondary); }
+.ba__source { margin-top: var(--space-comfortable); max-width: 70ch; font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+/* More client work: quiet text links, so the page does not end on a dead end. */
+.more-work { list-style: none; display: grid; gap: var(--space-base); margin-top: var(--space-comfortable); }
+@media (min-width: 768px) { .more-work { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.more-work a { display: grid; gap: var(--space-hairline); padding-top: var(--space-snug); border-top: 1px solid var(--color-border-strong); font-weight: var(--font-weight-semibold); color: var(--color-text-primary); text-decoration: none; }
+.more-work a:hover { color: var(--color-link); }
+.more-work span { font-size: var(--text-sm); font-weight: var(--font-weight-regular, 400); color: var(--color-text-secondary); }
+
+/* Featured card on the Work page: full width, text beside a screen. */
+.work-card--featured { display: grid; gap: var(--space-comfortable); align-items: center; margin-bottom: var(--space-roomy); }
+.work-card--featured > * + * { margin-top: 0; }
+@media (min-width: 900px) { .work-card--featured { grid-template-columns: 6fr 5fr; gap: var(--space-spacious); } }
+.work-card--featured h3 { font-size: var(--text-2xl); }
+.work-card--featured__text { display: flex; flex-direction: column; gap: var(--space-snug); }
+.work-card--featured__text > * + * { margin-top: 0; }
+.work-card--featured__shot { margin: 0; }
+.work-card--featured__shot img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.work-card--featured .link-arrow { display: inline-flex; align-items: center; gap: var(--space-tight); font-weight: var(--font-weight-semibold); color: var(--color-link); }
+.work-card--featured:hover .link-arrow { color: var(--color-link-hover); }
+/* Links from a case study to the services and audience page it proves. */
+.case-related { margin-top: var(--space-base); font-size: var(--text-sm); color: var(--color-text-secondary); }
 /* Mobile layer. Loaded last so it can override component and motion rules without !important.
    Desktop (1100px and up) is untouched; most rules apply below 600px or 768px. */
 
@@ -2045,10 +2142,9 @@ html:has(.case[open]) { overflow: hidden; }
 
 /* ---------- Below 768px: single-column zones ---------- */
 @media (max-width: 767px) {
-  /* Self-check: compact tickable rows instead of tall cards. Tap target stays well over 44px. */
-  .selfcheck__list.grid { gap: var(--space-tight); }
-  .selfcheck__item { padding: var(--space-snug) var(--space-base) var(--space-snug) calc(var(--space-base) + 2.125rem); gap: 2px; }
-  .selfcheck__item input { left: var(--space-base); top: calc(var(--space-snug) + 0.125rem); }
+  /* Self-check: compact link rows instead of tall cards, with a smaller float. Tap target stays well over 44px. */
+  .selfcheck__list.grid { gap: var(--space-tight); --selfcheck-float: -3px; }
+  .selfcheck__item { padding: var(--space-snug) var(--space-base); gap: 2px; }
   .selfcheck__num { display: none; }
   .selfcheck__item strong { font-size: var(--text-base); }
   .selfcheck__item:hover { transform: none; }

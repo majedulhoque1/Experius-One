@@ -1,0 +1,28 @@
+# Experius
+
+> Experius is a business systems and content studio for service and expertise businesses, based in Dhaka, Bangladesh and working worldwide. We build Business Operating Systems (inquiries, CRM, booking, onboarding, dashboards, automation, websites) and offer Content Creation & Management.
+
+## Pages
+
+- [About Experius: the team and how we think](https://experius.xyz/about): Experius is a business systems and content studio in Dhaka. Meet the team, see what we hold ourselves to and how we work with clients in Bangladesh and abroad.
+- [Book an Experius Business Review](https://experius.xyz/business-review): A free, focused 25–30 minute conversation about how your business attracts, converts and serves customers, what is in the way and why, and what to fix first.
+- [Contact Experius](https://experius.xyz/contact): Book a free Business Review, or reach us by email or WhatsApp. Experius is based in Dhaka and works with service businesses in Bangladesh and around the world.
+- [Fix the Flow worksheet (free)](https://experius.xyz/fix-the-flow-worksheet): A free one-page worksheet: follow five recent inquiries through your business with four questions, find where they stall, and pick the first thing to fix.
+- [Insights on business systems and content](https://experius.xyz/insights): Practical thinking on business systems, customer journeys and content: what goes wrong in service businesses, why it happens, and what to do about it.
+- [A better flow, not another tool](https://experius.xyz/insights/better-flow-not-another-tool): Why adding software rarely fixes a scattered business, and what to look at instead: the flow of information, who owns each step and what happens next.
+- [Our approach: how we work](https://experius.xyz/our-approach): Understand, demonstrate, solve, document, repeat. This is how Experius works with service businesses, and what to expect at each stage of the work together.
+- [Privacy notice](https://experius.xyz/privacy): What Experius collects through this website, why, who can see it and how long we keep it. Written in plain language, covering analytics and the review form.
+- [Solutions: systems, content and websites](https://experius.xyz/solutions): Two pillars that work together: business operating systems and content, plus websites with a clear job for each page. Start with a free Business Review.
+- [Business Operating Systems](https://experius.xyz/solutions/business-operating-systems): Connect inquiries, follow-ups, bookings, onboarding and reporting into one simple system, built around how your business actually works today, not a template.
+- [Content Creation & Management](https://experius.xyz/solutions/content-creation-management): Make your expertise easier to discover, understand and trust, with content strategy, production and a repeatable process that leads to real conversations.
+- [Websites & Connected Digital Experiences](https://experius.xyz/solutions/websites): A website should have a clear job: clarify the offer, build trust, qualify inquiries, take bookings and connect smoothly to how your team actually works.
+- [Terms of use](https://experius.xyz/terms): Terms for using the Experius website: what you can expect from us, what we ask of you, and how the content on this site may and may not be used by others.
+- [Who we help: service businesses we work with](https://experius.xyz/who-we-help): Expertise brands, clinics, special education and solar installers: see where each customer journey breaks down, and what a smoother flow looks like for each.
+- [Clinics & Wellness](https://experius.xyz/who-we-help/clinics-wellness): For physiotherapy, dental, therapy and wellness practices: connect inquiries, appointment requests, reminders and follow-up so no patient slips through.
+- [Expertise & Personal Brands](https://experius.xyz/who-we-help/expertise-personal-brands): For coaches, consultants, therapists and experts: turn your expertise into a clear online presence, more qualified inquiries and smoother client consultations.
+- [Solar & Battery Installers](https://experius.xyz/who-we-help/solar-battery-installers): For solar and battery installers: clear buyer-education content and one connected pipeline, from first inquiry through installation, handover and service.
+- [Special Education & Therapy Centres](https://experius.xyz/who-we-help/special-education): For special education schools, therapy centres and child development services: make the path from a parent's first message to regular sessions clear and kind.
+- [Our work: client projects and demonstrations](https://experius.xyz/work): Client projects shown with permission, system demonstrations built with example data, and experiments we run on our own business. See what we have built.
+- [Angel Foundation: website, system and content](https://experius.xyz/work/angel-foundation): How Experius built a booking website, a Business Operating System and content for Angel Foundation, a special-education non-profit in Dhaka. Read the story.
+- [Clinic inquiry demo: every request in one place](https://experius.xyz/work/clinic-inquiry-demonstration): A system demonstration for clinics and wellness practices, built with example data: one inquiry list with an owner, a next action and automatic reminders.
+- [Solar pipeline demo: inquiry to installation](https://experius.xyz/work/solar-pipeline-demonstration): A system demonstration with example data: one pipeline that follows each solar customer from first inquiry through survey, quote, installation and service.

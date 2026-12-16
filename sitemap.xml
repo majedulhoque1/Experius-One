@@ -1,25 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://experius.xyz/</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/about</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/business-review</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/contact</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/fix-the-flow-worksheet</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/insights</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://experius.xyz/</loc></url>
+  <url><loc>https://experius.xyz/about</loc></url>
+  <url><loc>https://experius.xyz/business-review</loc></url>
+  <url><loc>https://experius.xyz/contact</loc></url>
+  <url><loc>https://experius.xyz/fix-the-flow-worksheet</loc></url>
+  <url><loc>https://experius.xyz/insights</loc></url>
   <url><loc>https://experius.xyz/insights/better-flow-not-another-tool</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/our-approach</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/privacy</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/solutions</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/solutions/business-operating-systems</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/solutions/content-creation-management</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/solutions/websites</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/terms</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/who-we-help</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/who-we-help/clinics-wellness</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/who-we-help/expertise-personal-brands</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/who-we-help/solar-battery-installers</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/who-we-help/special-education</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/work</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/work/clinic-inquiry-demonstration</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://experius.xyz/work/solar-pipeline-demonstration</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://experius.xyz/our-approach</loc></url>
+  <url><loc>https://experius.xyz/privacy</loc></url>
+  <url><loc>https://experius.xyz/solutions</loc></url>
+  <url><loc>https://experius.xyz/solutions/business-operating-systems</loc></url>
+  <url><loc>https://experius.xyz/solutions/content-creation-management</loc></url>
+  <url><loc>https://experius.xyz/solutions/websites</loc></url>
+  <url><loc>https://experius.xyz/terms</loc></url>
+  <url><loc>https://experius.xyz/who-we-help</loc></url>
+  <url><loc>https://experius.xyz/who-we-help/clinics-wellness</loc></url>
+  <url><loc>https://experius.xyz/who-we-help/expertise-personal-brands</loc></url>
+  <url><loc>https://experius.xyz/who-we-help/solar-battery-installers</loc></url>
+  <url><loc>https://experius.xyz/who-we-help/special-education</loc></url>
+  <url><loc>https://experius.xyz/work</loc></url>
+  <url><loc>https://experius.xyz/work/angel-foundation</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://experius.xyz/work/clinic-inquiry-demonstration</loc></url>
+  <url><loc>https://experius.xyz/work/solar-pipeline-demonstration</loc></url>
 </urlset>

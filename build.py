@@ -11,6 +11,10 @@ Front matter keys (all optional except title):
   nav          solutions | who  (marks the dropdown toggle as current)
   crumbs       "Label=file.html | Label=file.html | Current label"
   scripts      Extra JS files in js/, comma separated
+  schema       Article  (adds Article structured data; use for insights and case studies)
+  author       A key of PEOPLE (e.g. majedul). Article author in structured data; omit for "the Experius team"
+  published    YYYY-MM-DD the page first went live (Article datePublished). Never invented.
+  updated      YYYY-MM-DD of the last real content change (Article dateModified and sitemap lastmod)
 """
 import datetime
 import html as htmllib
@@ -27,6 +31,13 @@ OG_IMAGE = SITE_URL + "/assets/og-image.png"
 LAUNCHED = True
 # Never indexed, whatever LAUNCHED says.
 NOINDEX_ALWAYS = {"404", "thank-you"}
+# Search engine ownership tags (the content="" value only). Leave blank when verified by DNS instead.
+GOOGLE_SITE_VERIFICATION = ""
+BING_SITE_VERIFICATION = ""
+# IndexNow (Bing, Yandex, Seznam, Naver): public by design. Served at /<key>.txt; used by scripts/indexnow.py.
+INDEXNOW_KEY = "b21f0beec88f5a9b0da0c3bafafb05a7"
+# Profiles that are the same organisation. Keep identical facts on each (docs/brand-facts.md).
+SAME_AS = ["https://www.facebook.com/experius.hq/"]
 
 ICONS = {
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
@@ -50,10 +61,15 @@ DEFAULT_CTA = """
     </div>
     <div>
       <a class="btn btn--primary" href="business-review.html{query}">Book a Business Review</a>
-      <p class="reassure">Free · 25–30 minutes · No generic pitch.</p>
+      <p class="reassure">Free · 25–30 minutes · No generic pitch.</p>{proof}
     </div>
   </div>
 </section>"""
+
+# Proof near the button: one real, sourced result beside the CTA. Not shown on the case study itself.
+CTA_PROOF = """
+      <p class="cta-banner__proof">Recent work: Angel Foundation's Facebook Page went from 725 to 10,917 views in 28 days after we took over its content. <a href="angel-foundation.html">Read the case study</a></p>"""
+CTA_PROOF_SKIP = {"angel-foundation"}
 
 
 def icon(name):
@@ -92,7 +108,8 @@ def expand(html, slug, meta):
         parts = (m.group(1) or "There may be a better way for your business to work. Let's find it.|"
                  "Book an Experius Business Review: a focused conversation about your business, what is getting in the way and what may be worth improving.").split("|")
         query = f"?type={parts[2].strip()}" if len(parts) > 2 else ""
-        return DEFAULT_CTA.format(title=parts[0].strip(), text=parts[1].strip(), query=query)
+        proof = "" if slug in CTA_PROOF_SKIP else CTA_PROOF
+        return DEFAULT_CTA.format(title=parts[0].strip(), text=parts[1].strip(), query=query, proof=proof)
     html = re.sub(r"\{\{cta(?::(.*?))?\}\}", cta, html)
     return html
 
@@ -127,15 +144,34 @@ def bundle_css():
 
 def strip_tags(s):
     s = re.sub(r"<[^>]+>|\{\{[^}]*\}\}", " ", s)
-    return htmllib.unescape(re.sub(r"\s+", " ", s)).strip()
+    s = re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"\s+", " ", s))  # no stray space where a tag met punctuation
+    return htmllib.unescape(s).strip()
 
 
 ORG = {"@type": "Organization", "@id": SITE_URL + "/#org", "name": "Experius", "url": SITE_URL + "/",
        "logo": SITE_URL + "/assets/logo-stacked-black.png", "email": "hello@experius.xyz", "telephone": "+8801895626386",
-       "sameAs": ["https://www.facebook.com/experius.hq/"],
+       "sameAs": SAME_AS,
        "description": "A business systems and content studio for service and expertise businesses.",
        "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"},
-       "areaServed": "Worldwide"}
+       "areaServed": "Worldwide",
+       "founder": {"@id": SITE_URL + "/about#shafquat-samir"},
+       "knowsAbout": ["Business operating systems", "CRM and booking systems", "Business process automation",
+                      "Content creation and management", "Website design and development"]}
+# The team as shown on /about. Names and titles must match that page exactly.
+PEOPLE = {
+    "samir": ("shafquat-samir", "Shafquat Samir", "Founder & CEO"),
+    "majedul": ("majedul-hoque-shakil", "Majedul Hoque Shakil", "Chief Technology Officer"),
+    "aurko": ("aurko-nokrek", "Aurko Nokrek", "Visual Designer"),
+    "zerin": ("zerin-tasnim-ahmed", "Zerin Tasnim Ahmed", "Content Writer"),
+    "kiron": ("anisul-islam-kiron", "Anisul Islam Kiron", "Intern, AI Automation and Social Media Management"),
+}
+
+
+def person(key):
+    pid, name, job = PEOPLE[key]
+    return {"@type": "Person", "@id": f"{SITE_URL}/about#{pid}", "name": name, "jobTitle": job,
+            "image": f"{SITE_URL}/assets/team/{pid}.webp", "url": SITE_URL + "/about",
+            "worksFor": {"@id": SITE_URL + "/#org"}}
 SERVICES = {"business-operating-systems": "Business Operating Systems",
             "content-creation-management": "Content Creation & Management",
             "websites": "Websites & connected digital experiences"}
@@ -162,6 +198,24 @@ def jsonld(slug, meta, body, metas):
         items.append((parts[-1], SITE_URL + meta.get("path", "/" + slug)))
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]})
+    if slug == "about":
+        graph += [ORG] + [person(k) for k in PEOPLE]
+    if meta.get("schema") == "Article":
+        # Dates come from the page's `published:` / `updated:` front matter, never invented.
+        author = meta.get("author")
+        article = {"@type": "Article", "headline": meta["title"], "description": meta.get("description", ""),
+                   "mainEntityOfPage": SITE_URL + meta.get("path", "/" + slug), "image": OG_IMAGE,
+                   "author": {"@id": f"{SITE_URL}/about#{PEOPLE[author][0]}" if author else SITE_URL + "/#org"},
+                   "publisher": {"@id": SITE_URL + "/#org"}, "inLanguage": "en"}
+        if meta.get("published"):
+            article["datePublished"] = meta["published"]
+        if meta.get("updated"):
+            article["dateModified"] = meta["updated"]
+        graph.append(article)
+        if author:
+            graph.append(person(author))
+        if slug != "index":
+            graph.append(ORG)
     if slug in SERVICES:
         graph.append({"@type": "Service", "name": SERVICES[slug], "description": meta.get("description", ""),
                       "provider": {"@id": SITE_URL + "/#org"}, "areaServed": "Worldwide"})
@@ -187,21 +241,54 @@ def robots_meta(slug):
     return '<meta name="robots" content="index, follow">'
 
 
+def verification_meta():
+    tags = [("google-site-verification", GOOGLE_SITE_VERIFICATION), ("msvalidate.01", BING_SITE_VERIFICATION)]
+    return "".join(f'\n<meta name="{n}" content="{htmllib.escape(v)}">' for n, v in tags if v)
+
+
 def write_sitemap(metas):
     # Every page that is meant to be found. Pages in NOINDEX_ALWAYS are left out.
-    today = datetime.date.today().isoformat()
-    urls = sorted(path_of(s, metas) for s in metas if s not in NOINDEX_ALWAYS)
-    rows = "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{today}</lastmod></url>\n" for p in urls)
+    # lastmod only where a page states a real `updated:` date: a date that changes on every build teaches
+    # search engines to ignore it.
+    def row(slug):
+        updated = metas[slug].get("updated")
+        lastmod = f"<lastmod>{datetime.date.fromisoformat(updated).isoformat()}</lastmod>" if updated else ""
+        return f"  <url><loc>{SITE_URL}{path_of(slug, metas)}</loc>{lastmod}</url>\n"
+    slugs = sorted((s for s in metas if s not in NOINDEX_ALWAYS), key=lambda s: path_of(s, metas))
+    rows = "".join(row(s) for s in slugs)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n", encoding="utf-8")
 
 
+AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+               "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"]
+
+
 def write_robots():
+    # Everything is open to search and AI crawlers. The AI agents are named so nobody blocks them by accident.
+    ai = "".join(f"User-agent: {name}\nAllow: /\n\n" for name in AI_CRAWLERS)
     (ROOT / "robots.txt").write_text(
         "# Generated by build.py.\n"
-        "User-agent: *\nAllow: /\n\n"
+        "User-agent: *\nAllow: /\n\n" + ai +
         f"Sitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+
+
+def write_llms(metas):
+    # llms.txt: a short, plain map of the site for AI assistants (a proposed convention; harmless if unread).
+    # Built from each page's own title and description, so it can never drift from the site.
+    skip = NOINDEX_ALWAYS | {"index"}
+    lines = ["# Experius", "",
+             "> Experius is a business systems and content studio for service and expertise businesses, "
+             "based in Dhaka, Bangladesh and working worldwide. We build Business Operating Systems "
+             "(inquiries, CRM, booking, onboarding, dashboards, automation, websites) and offer Content Creation & Management.",
+             "", "## Pages", ""]
+    for slug in sorted(metas, key=lambda s: path_of(s, metas)):
+        if slug in skip:
+            continue
+        m = metas[slug]
+        lines.append(f"- [{m['title']}]({SITE_URL}{path_of(slug, metas)}): {m.get('description', '')}")
+    (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_vercel(metas):
@@ -235,7 +322,7 @@ def build():
             description=htmllib.escape(meta.get("description", "")),
             url=SITE_URL + path_of(slug, metas),
             og_image=OG_IMAGE,
-            robots=robots_meta(slug),
+            robots=robots_meta(slug) + (verification_meta() if slug == "index" else ""),
             scripts=scripts,
             jsonld=jsonld(slug, meta, body, metas),
         )
@@ -248,6 +335,7 @@ def build():
         (ROOT / f"{slug}.html").write_text(out, encoding="utf-8")
     write_sitemap(metas)
     write_robots()
+    write_llms(metas)
     write_vercel(metas)
     publish(pages)
     print(f"Built {len(pages)} pages, sitemap.xml, robots.txt, vercel.json, public/ (LAUNCHED={LAUNCHED})")
@@ -261,8 +349,9 @@ def publish(pages):
     out.mkdir()
     for page in pages:
         shutil.copy2(ROOT / f"{page.stem}.html", out)
-    for name in ("sitemap.xml", "robots.txt"):
+    for name in ("sitemap.xml", "robots.txt", "llms.txt"):
         shutil.copy2(ROOT / name, out)
+    (out / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     for folder in ("assets", "css", "js", "admin"):
         shutil.copytree(ROOT / folder, out / folder)
 

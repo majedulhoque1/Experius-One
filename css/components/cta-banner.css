@@ -6,3 +6,5 @@
 .cta-banner h2 { font-size: var(--text-3xl); max-width: 20ch; }
 .cta-banner p { color: var(--color-text-secondary); font-size: var(--text-lg); margin-top: var(--space-base); }
 .cta-banner .reassure { font-size: var(--text-sm); margin-top: var(--space-snug); }
+/* Proof near the button: one sourced result under the reassurance line. */
+.cta-banner .cta-banner__proof { font-size: var(--text-sm); margin-top: var(--space-comfortable); padding-top: var(--space-base); border-top: 1px solid var(--color-border); max-width: 46ch; }

@@ -96,10 +96,9 @@
 
 /* ---------- Below 768px: single-column zones ---------- */
 @media (max-width: 767px) {
-  /* Self-check: compact tickable rows instead of tall cards. Tap target stays well over 44px. */
-  .selfcheck__list.grid { gap: var(--space-tight); }
-  .selfcheck__item { padding: var(--space-snug) var(--space-base) var(--space-snug) calc(var(--space-base) + 2.125rem); gap: 2px; }
-  .selfcheck__item input { left: var(--space-base); top: calc(var(--space-snug) + 0.125rem); }
+  /* Self-check: compact link rows instead of tall cards, with a smaller float. Tap target stays well over 44px. */
+  .selfcheck__list.grid { gap: var(--space-tight); --selfcheck-float: -3px; }
+  .selfcheck__item { padding: var(--space-snug) var(--space-base); gap: 2px; }
   .selfcheck__num { display: none; }
   .selfcheck__item strong { font-size: var(--text-base); }
   .selfcheck__item:hover { transform: none; }

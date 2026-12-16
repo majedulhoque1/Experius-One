@@ -30,6 +30,8 @@
     { dim: 'case', title: 'Case studies opened' },
     { dim: 'device', title: 'Devices' }
   ];
+  // Referring sites that are AI assistants (docs/seo/answer-tracking.md).
+  var AI_REFERRER = /(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai)$/;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var RANGE_KEY = 'experius_admin_range';
@@ -897,6 +899,7 @@
     var ol = el('ol', { class: 'a-rank__list' });
     items.forEach(function (it) {
       var label = dim === 'device' ? cap(it.key) : (it.key == null || it.key === '' ? '(none)' : String(it.key));
+      if (dim === 'referrer' && AI_REFERRER.test(label)) label += ' · AI assistant';
       var count = Number(it.count) || 0;
       var bar = el('span', { class: 'a-rank__bar' });
       bar.style.width = (max ? Math.max(2, count / max * 100) : 0) + '%';
@@ -1011,7 +1014,7 @@
     }
     var topData = {
       page: [['/', 214], ['/business-review.html', 96], ['/work.html', 71], ['/solutions.html', 44], ['/about.html', 31], ['/who-we-help.html', 22]],
-      referrer: [['(direct)', 190], ['linkedin.com', 88], ['google.com', 61], ['instagram.com', 23], ['l.facebook.com', 9]],
+      referrer: [['(direct)', 190], ['linkedin.com', 88], ['google.com', 61], ['instagram.com', 23], ['chatgpt.com', 12], ['l.facebook.com', 9]],
       utm_source: [['linkedin', 54], ['newsletter', 18], ['whatsapp', 7]],
       cta: [['Book a Business Review', 63], ['See our work', 29], ['Explore this journey', 14], ['Contact us', 8]],
       case: [['Xen Developments', 17], ['Noholi Library', 9], ['Angel Foundation', 4]],

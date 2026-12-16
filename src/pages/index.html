@@ -2,7 +2,7 @@
 title: Build a business that works beyond you
 description: Experius helps service and expertise businesses connect their website, content, inquiries, bookings and follow-ups into simple systems that make work clearer.
 path: /
-scripts: self-check.js, vendor/gsap.min.js, motion/core.js, motion/inquiry-race.js, motion/connect.js
+scripts: vendor/gsap.min.js, motion/core.js, motion/inquiry-race.js, motion/connect.js
 -->
 <section class="hero" data-surface="dark" aria-labelledby="hero-title">
   <div class="container hero__grid">
@@ -51,25 +51,22 @@ scripts: self-check.js, vendor/gsap.min.js, motion/core.js, motion/inquiry-race.
     <div class="section-heading">
       <span class="eyebrow">A one-minute self-check</span>
       <h2 id="recognize-title">Your business has grown. Have your systems grown with it?</h2>
-      <p>Tick what sounds familiar. We'll show you where we'd usually start.</p>
+      <p>Pick what sounds familiar. We'll show you where we'd usually start.</p>
     </div>
-    <form class="selfcheck" action="business-review.html" method="get" data-selfcheck>
-      <fieldset>
-        <legend class="visually-hidden">Which of these sound like your business?</legend>
-        <ul class="selfcheck__list grid grid--3">
-          <li><label class="selfcheck__item"><input type="checkbox" name="improve" value="leads" data-pillar="bos" data-fix="one list for every inquiry, whatever the channel"><span class="selfcheck__num">01</span><strong>Inquiries arrive everywhere</strong><span>WhatsApp, Messenger, calls, email and your website, and nobody sees them all.</span></label></li>
-          <li><label class="selfcheck__item"><input type="checkbox" name="improve" value="followup" data-pillar="bos" data-fix="an owner and a next step on every lead"><span class="selfcheck__num">02</span><strong>Follow-up depends on memory</strong><span>When someone forgets to reply, the opportunity quietly disappears.</span></label></li>
-          <li><label class="selfcheck__item"><input type="checkbox" name="improve" value="website" data-pillar="web" data-fix="a website that hands inquiries straight to your team"><span class="selfcheck__num">03</span><strong>Your website works on its own</strong><span>It looks fine, but it isn't connected to how your team handles inquiries.</span></label></li>
-          <li><label class="selfcheck__item"><input type="checkbox" name="improve" value="content" data-pillar="content" data-fix="a content plan your team can actually keep up"><span class="selfcheck__num">04</span><strong>Content has no repeatable system</strong><span>Posting happens when someone finds time, so visibility comes and goes.</span></label></li>
-          <li><label class="selfcheck__item"><input type="checkbox" name="improve" value="booking" data-pillar="bos" data-fix="booking in a few steps, with reminders that send themselves"><span class="selfcheck__num">05</span><strong>Bookings create admin</strong><span>Scheduling, confirming and reminding take too much back-and-forth.</span></label></li>
-          <li><label class="selfcheck__item"><input type="checkbox" name="improve" value="workflows" data-pillar="bos" data-fix="onboarding and hand-offs that don't wait for you"><span class="selfcheck__num">06</span><strong>Too much still depends on you</strong><span>Answers and approvals wait for the owner, so the business slows when you do.</span></label></li>
-        </ul>
-      </fieldset>
-      <div class="selfcheck__result" aria-live="polite">
-        <p class="selfcheck__verdict" data-verdict>Any one of these is worth a look. The problem is rarely a missing tool. It's that the tools you have don't work together.</p>
-        <button class="btn btn--primary" type="submit" data-event="business_review_cta_click">Talk it through in a free Business Review</button>
+    <div class="selfcheck">
+      <ul class="selfcheck__list grid grid--3" aria-label="Which of these sound like your business?">
+        <li><a class="selfcheck__item" href="business-operating-systems.html" data-event="selfcheck_card_click" data-event-label="leads"><span class="selfcheck__num">01</span><strong>Inquiries arrive everywhere</strong><span class="selfcheck__desc">WhatsApp, Messenger, calls, email and your website, and nobody sees them all.</span></a></li>
+        <li><a class="selfcheck__item" href="business-operating-systems.html" data-event="selfcheck_card_click" data-event-label="followup"><span class="selfcheck__num">02</span><strong>Follow-up depends on memory</strong><span class="selfcheck__desc">When someone forgets to reply, the opportunity quietly disappears.</span></a></li>
+        <li><a class="selfcheck__item" href="business-operating-systems.html" data-event="selfcheck_card_click" data-event-label="website"><span class="selfcheck__num">03</span><strong>Your website works on its own</strong><span class="selfcheck__desc">It looks fine, but it isn't connected to how your team handles inquiries.</span></a></li>
+        <li><a class="selfcheck__item" href="content-creation-management.html" data-event="selfcheck_card_click" data-event-label="content"><span class="selfcheck__num">04</span><strong>Content has no repeatable system</strong><span class="selfcheck__desc">Posting happens when someone finds time, so visibility comes and goes.</span></a></li>
+        <li><a class="selfcheck__item" href="business-operating-systems.html" data-event="selfcheck_card_click" data-event-label="booking"><span class="selfcheck__num">05</span><strong>Bookings create admin</strong><span class="selfcheck__desc">Scheduling, confirming and reminding take too much back-and-forth.</span></a></li>
+        <li><a class="selfcheck__item" href="business-operating-systems.html" data-event="selfcheck_card_click" data-event-label="workflows"><span class="selfcheck__num">06</span><strong>Too much still depends on you</strong><span class="selfcheck__desc">Answers and approvals wait for the owner, so the business slows when you do.</span></a></li>
+      </ul>
+      <div class="selfcheck__result">
+        <p class="selfcheck__verdict">Any one of these is worth a look. The problem is rarely a missing tool. It's that the tools you have don't work together.</p>
+        <a class="btn btn--primary" href="business-review.html">Talk it through in a free Business Review</a>
       </div>
-    </form>
+    </div>
   </div>
 </section>
 

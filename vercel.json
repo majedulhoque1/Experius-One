@@ -20,6 +20,11 @@
       "permanent": true
     },
     {
+      "source": "/angel-foundation.html",
+      "destination": "/work/angel-foundation",
+      "permanent": true
+    },
+    {
       "source": "/business-operating-systems.html",
       "destination": "/solutions/business-operating-systems",
       "permanent": true
@@ -133,6 +138,10 @@
     {
       "source": "/about",
       "destination": "/about.html"
+    },
+    {
+      "source": "/work/angel-foundation",
+      "destination": "/angel-foundation.html"
     },
     {
       "source": "/solutions/business-operating-systems",
