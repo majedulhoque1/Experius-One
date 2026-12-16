@@ -159,7 +159,7 @@ ORG = {"@type": "Organization", "@id": SITE_URL + "/#org", "name": "Experius", "
                       "Content creation and management", "Website design and development"]}
 # The team as shown on /about. Names and titles must match that page exactly.
 PEOPLE = {
-    "samir": ("shafquat-samir", "Shafquat Samir", "Founder & CEO"),
+    "samir": ("shafquat-samir", "Shafquat Samir", "Founder & Growth Strategist"),
     "majedul": ("majedul-hoque-shakil", "Majedul Hoque Shakil", "Chief Technology Officer"),
     "aurko": ("aurko-nokrek", "Aurko Nokrek", "Visual Designer"),
     "zerin": ("zerin-tasnim-ahmed", "Zerin Tasnim Ahmed", "Content Writer"),

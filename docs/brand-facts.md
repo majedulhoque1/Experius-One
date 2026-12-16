@@ -16,7 +16,7 @@ The site's structured data uses the same facts. They live in `build.py`: `ORG`, 
 | Email | hello@experius.xyz |
 | Phone / WhatsApp | +880 1895 626386 |
 | First step for clients | A free Business Review: a focused 25–30 minute conversation. https://experius.xyz/business-review |
-| Founder & CEO | Shafquat Samir |
+| Founder & Growth Strategist | Shafquat Samir |
 | Chief Technology Officer | Majedul Hoque Shakil |
 | Facebook | https://www.facebook.com/experius.hq/ |
 | LinkedIn | *(add the company page URL here and to `SAME_AS` in build.py)* |
@@ -24,5 +24,5 @@ The site's structured data uses the same facts. They live in `build.py`: `ORG`, 
 
 ## Rules
 - Use only real numbers, clients and case studies, and only with the client's permission. Never write "award-winning", "#1" or "100+ clients" unless it is true and we can show it.
-- Samir is "Founder & CEO". Majedul is "Chief Technology Officer", never "co-founder".
+- Samir is "Founder & Growth Strategist", never "CEO". Majedul is "Chief Technology Officer", never "co-founder".
 - Use the same category everywhere: "business systems and content studio".
