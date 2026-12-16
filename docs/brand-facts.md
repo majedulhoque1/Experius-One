@@ -10,7 +10,7 @@ The site's structured data uses the same facts. They live in `build.py`: `ORG`, 
 | One line | A business systems and content studio for service and expertise businesses. |
 | Short description (≈300 characters) | Experius is a business systems and content studio based in Dhaka, Bangladesh, working with service businesses worldwide. We build Business Operating Systems (inquiries, CRM, booking, onboarding, dashboards, automation and websites) and offer Content Creation & Management. |
 | Services | Business Operating Systems · Content Creation & Management · Websites & Connected Digital Experiences |
-| Who we help | Clinics & wellness · Special education & therapy centres · Expertise & personal brands · Solar & battery installers |
+| Who we help | Special education & therapy centres · Expertise & personal brands · Clinics & wellness |
 | Location | Dhaka, Bangladesh. Works with clients in Bangladesh and internationally, online. |
 | Website | https://experius.xyz |
 | Email | hello@experius.xyz |
